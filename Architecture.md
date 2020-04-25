@@ -93,5 +93,12 @@ It's also part of our ethos of staying scrappy. It's a little extra work to unde
 
 As for managing asynchronous calls, again coroutines and async/awaits will save the day. Not only will network calls have dependencies between one another but so will database reads and writes, and dependencies between each other. But with async/awaits, you can write code in the linear way you want it to behave, while knowing that all the asynchronous execution is hidden behind an abstraction.
 
-## View Models
+## ViewModels
 
+ViewModels are a design pattern, as well as an Android Jetpack Library. In the application development industry, the fundamental design pattern is MVC (Model-View-Controller). Application developers have found a long time ago that organizing their code into one of these three helps them reduce bloat as they scale their application. This is also called the "single responsibility" principle of programming design.
+
+But MVC isn't perfect since there are many cases where only three "players" can't be singly responsible for everything a modern app needs to do. Often the Controller ends up becoming the candidate to take on all the bloat. There are lots of different flavors of the MVC pattern to solve for this, but one of them has started to become almost as standard as MVC itself, the MVVMC. This is essentially MVC+VM, which stands for ViewModels.
+
+ViewModels help the Controller offload all the data work. Often there isn't just a single model, but multiple models that a single screen needs. And these models might not have been hydrated yet (network call to update the data). Or the models need to be interpreted or modified, like dates converted to local timezone, etc. 
+
+The ViewModel is in charge of making sure the data is ready for the controller when it needs it. This leaves the Controller free to manage the Views, which is a tough enough job.
