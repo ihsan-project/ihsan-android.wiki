@@ -51,14 +51,20 @@ Having a "Base" class for your main view component (Android Activities or iOS Vi
 - Custom modals or alerts
 - Switch root-level view, ie. for authenticated vs un-authenticated flows
 
-### Data Extensions
+## Network
 
-### View Extensions
-## Factories
+We stick with frameworks and libraries that are tested, backed by a trusted source, and used widely by the community. So Retrofit 2 made the best sense for us to use to help make network calls to Rest API backend. We did opt for using Moshi over Gson because the creators of Gson created Moshi to replace Gson: [Why use Moshi over Gson](https://www.reddit.com/r/androiddev/comments/684flw/why_use_moshi_over_gson/).
+
+Honestly, it doesn't matter what network libraries you use, as long as you stick to conventions. If the backend API returns standard JSON, then any of the popular libraries will have little problem in helping you make the API call, and return back a nice POJO (Plain Old Java Object). You then make changes to the object and give it to the network library to convert it to JSON, handle the API calls, and return back another POJO with status attached.
+
+Where things break down for a network layer is:
+- The JSON <-> POJO conversion. It will help to understand Moshi and all the interfaces and convertors it offers.
+- Asynchronous call hell. Since network calls will take a long time, you're going to have to do things like display loading indicators or fake data until the network call is done, and you have the POJO to display the right data. Often one screen might have multiple different data to display, requiring multiple network calls. And worse, some of these will be dependent on others. To solve this problem, you can wrap every Retrofit API call around a coroutine, and use async/await patterns. We'll also use persistence and View Models to cache the data and help orchestrate things.
+
+## Persistence
+
 ## View Models
 
 
-## Network and Modeling
-Using retrofit
-- https://android.jlelse.eu/android-networking-in-2019-retrofit-with-kotlins-coroutines-aefe82c4d777
+
 
