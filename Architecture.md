@@ -53,7 +53,7 @@ Having a "Base" class for your main view component (Android Activities or iOS Vi
 
 ## Network
 
-We stick with frameworks and libraries that are tested, backed by a trusted source, and used widely by the community. So Retrofit 2 made the best sense to help make network calls to a Rest API backend. We did opt for using Moshi over Gson because the creators of Gson created Moshi, a trusted source: [Why use Moshi over Gson](https://www.reddit.com/r/androiddev/comments/684flw/why_use_moshi_over_gson/).
+We stick with frameworks and libraries that are tested, backed by a trusted source, and used widely by the community. So [Square's Retrofit 2](https://square.github.io/retrofit/) made the best sense to help make network calls to a Rest API backend. We did opt for using Moshi over Gson because the creators of Gson created Moshi, a trusted source: [Why use Moshi over Gson](https://www.reddit.com/r/androiddev/comments/684flw/why_use_moshi_over_gson/).
 
 Honestly, it doesn't matter what network libraries you use, as long as you stick to conventions. If the backend API returns standard JSON, then any of the popular libraries will have little problem in helping you make the API call, and return back a nice POJO (Plain Old Java Object). You then make changes to the object and give it to the network library to convert it to JSON, handle the API calls, and return back another POJO with status attached.
 
@@ -90,12 +90,11 @@ Here are the cons to using the local SQL database that come with mobile platform
 
 We opted to use the SQL database that comes standard on mobile devices because Khatm is a learning platform. And it's ok for us to take that additional cost in maintaining SQL versions and migrations and the boilerplate code if it will help people learn a bit about using relational databases.
 
-It's also part of our ethos of staying scrappy. It's a little extra work to understand how to use Room, but it's a standard library with standard patterns and provides all the caching mechanisms we'll need without us having to build it.
+It's also part of our ethos of staying scrappy. It's a little extra work to understand how to use [Room](https://developer.android.com/topic/libraries/architecture/room), but it's a standard library with standard patterns and provides all the caching mechanisms we'll need without us having to build it.
 
-As for managing asynchronous calls, again coroutines and async/awaits will save the day. Not only will network calls have dependencies between one another but so will database reads and writes, and dependencies between each other. The Async/await functional design pattern helps maintain that "valley" effect, where code that would normally grow exponentially in complexity retains a steady linear growth instead.
+As for managing asynchronous calls, again coroutines and async/awaits will save the day. Not only will network calls have dependencies between one another but so will database reads and writes, and dependencies between each other. But with async/awaits, you can write code in the linear way you want it to behave, while knowing that all the asynchronous execution is hidden behind an abstraction.
+
+The Async/await functional design pattern helps maintain that "valley" effect, where code that would normally grow exponentially in complexity retains a steady linear growth instead.
 
 ## View Models
-
-
-
 
