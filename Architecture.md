@@ -53,13 +53,22 @@ Having a "Base" class for your main view component (Android Activities or iOS Vi
 
 ## Network
 
-We stick with frameworks and libraries that are tested, backed by a trusted source, and used widely by the community. So Retrofit 2 made the best sense for us to use to help make network calls to Rest API backend. We did opt for using Moshi over Gson because the creators of Gson created Moshi to replace Gson: [Why use Moshi over Gson](https://www.reddit.com/r/androiddev/comments/684flw/why_use_moshi_over_gson/).
+We stick with frameworks and libraries that are tested, backed by a trusted source, and used widely by the community. So Retrofit 2 made the best sense to help make network calls to a Rest API backend. We did opt for using Moshi over Gson because the creators of Gson created Moshi, a trusted source: [Why use Moshi over Gson](https://www.reddit.com/r/androiddev/comments/684flw/why_use_moshi_over_gson/).
 
 Honestly, it doesn't matter what network libraries you use, as long as you stick to conventions. If the backend API returns standard JSON, then any of the popular libraries will have little problem in helping you make the API call, and return back a nice POJO (Plain Old Java Object). You then make changes to the object and give it to the network library to convert it to JSON, handle the API calls, and return back another POJO with status attached.
 
-Where things break down for a network layer is:
-- The JSON <-> POJO conversion. It will help to understand Moshi and all the interfaces and convertors it offers.
-- Asynchronous call hell. Since network calls will take a long time, you're going to have to do things like display loading indicators or fake data until the network call is done, and you have the POJO to display the right data. Often one screen might have multiple different data to display, requiring multiple network calls. And worse, some of these will be dependent on others. To solve this problem, you can wrap every Retrofit API call around a coroutine, and use async/await patterns. We'll also use persistence and View Models to cache the data and help orchestrate things.
+Where things break down:
+- During the JSON <-> POJO conversion. It will help to understand Moshi and all the interfaces and convertors it offers.
+- Preventing callback hell and spaghetti code. Often one screen might have multiple different data to display, requiring multiple network calls, some of dependent on others occurring first. If you wrap every Retrofit API call around a coroutine and use async/await patterns, you won't end up creating non-scalable code.
+- Error handling. There are no standards around where and how to handle errors. 
+  - You want to be able to navigate your user to the login screen on any 401 error responses, from any context. 
+  - You want to hide some errors from bothering the user, 
+  - while others you want to show something on the UI, 
+  - and others you want to display an alert and interrupt the user's flow.
+
+Error messages are also troublesome. Some may opt to display the error shown from the server, while others define the error message at the client layer. With Khatm, we opted to have an error message associated with each API call at the client layer. We've noticed that backend developers cannot know how to best communicate what went wrong to a non-technical user.
+
+Ideally, the best way to handle this would be to have a set of error codes that can be interpreted by the client. Sometimes a single API has multiple reasons why it failed, the server should return an array of error codes for each reason. Then the client developer and designers can determine how to interpret those codes and notify the user what to do.
 
 ## Persistence
 
