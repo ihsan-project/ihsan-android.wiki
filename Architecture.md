@@ -39,12 +39,11 @@ fun googleLoginClicked() {
 ```
 Where the code will "wait" at `result =...` until all that asynchronous stuff is done. But, the key is that the "wait" is not blocking the main thread. Blocking the main thread, the drawing thread, is what causes apps to behave slow, glitchy, and crash.
 
-# Components
-## Extensions
-### Base Activity
+# Khatm Android
+## The Base Activity
 At Khatm, we try to use `composition over inheritance` whenever we can. In fact, one of the [common Android Design Patterns](https://www.raywenderlich.com/470-common-design-patterns-for-android-with-kotlin) include a `Builder`, which is essentially "composing" the kind of object you want with chaining `.add().set()`s. Interface classes are also a way to compose an object, especially since Kotlin allows multiple interfaces.
 
-But inheritance has its place too. In the case of the `BaseActivity.kt` the need to keep state during the actions of `launchIntentAsync` is helped by having a concrete instance.
+But inheritance has its place too. For example, in the `BaseActivity.kt` you'll see the need to keep state during the actions of `launchIntentAsync`. This is possible by having a concrete instance that inherits from this base activity class.
 
 Having a "Base" class for your main view component (Android Activities or iOS ViewControllers) allows you to simplify and contain global view states such as:
 - Full-screen loading indicators
@@ -53,48 +52,46 @@ Having a "Base" class for your main view component (Android Activities or iOS Vi
 
 ## Network
 
-We stick with frameworks and libraries that are tested, backed by a trusted source, and used widely by the community. So [Square's Retrofit 2](https://square.github.io/retrofit/) made the best sense to help make network calls to a Rest API backend. We did opt for using Moshi over Gson because the creators of Gson created Moshi, a trusted source: [Why use Moshi over Gson](https://www.reddit.com/r/androiddev/comments/684flw/why_use_moshi_over_gson/).
+We stick with frameworks and libraries that are tested, backed by a trusted source, and used widely by the community. So [Square's Retrofit 2](https://square.github.io/retrofit/) made the best sense to help make network calls to a Rest API backend. We did opt for using Moshi over Gson because the creators of Gson created Moshi, so it's from a trusted source: [Why use Moshi over Gson](https://www.reddit.com/r/androiddev/comments/684flw/why_use_moshi_over_gson/).
 
-Honestly, it doesn't matter what network libraries you use, as long as you stick to conventions. If the backend API returns standard JSON, then any of the popular libraries will have little problem in helping you make the API call, and return back a nice POJO (Plain Old Java Object). You then make changes to the object and give it to the network library to convert it to JSON, handle the API calls, and return back another POJO with status attached.
+Honestly, it doesn't matter what network libraries you use, as long as you stick to conventions. If the backend API returns standard JSON, then any of the popular libraries will have little problem in helping you make the API call, and return back a nice POJO (Plain Old Java Object). Then make changes to the object and give it to the network library to convert it to JSON, handle the API calls, and return back another POJO with status attached.
 
-Where things break down:
+Where things often break down:
 - During the JSON <-> POJO conversion. It will help to understand Moshi and all the interfaces and convertors it offers.
-- Preventing callback hell and spaghetti code. Often one screen might have multiple different data to display, requiring multiple network calls, some of dependent on others occurring first. If you wrap every Retrofit API call around a coroutine and use async/await patterns, you won't end up creating non-scalable code.
+- Preventing callback hell and spaghetti code. Often one screen might have multiple different data to display, requiring multiple network calls, some of dependent on others occurring first. Make sure to wrap every Retrofit API call around a coroutine and use async/await patterns.
 - Error handling. There are no standards around where and how to handle errors. 
   - You want to be able to navigate your user to the login screen on any 401 error responses, from any context. 
   - You want to hide some errors from bothering the user, 
   - while others you want to show something on the UI, 
   - and others you want to display an alert and interrupt the user's flow.
 
-Error messages are also troublesome. Some may opt to display the error shown from the server, while others define the error message at the client layer. With Khatm, we opted to have an error message associated with each API call at the client layer. We've noticed that backend developers cannot know how to best communicate what went wrong to a non-technical user.
+Error messages are also troublesome. Some may opt to display the error shown from the server, while others define the error message at the client layer. Ideally, the best way to handle them would be to have a set of error codes provided by the server that can be interpreted by the client.
 
-Ideally, the best way to handle this would be to have a set of error codes that can be interpreted by the client. Sometimes a single API has multiple reasons why it failed, the server should return an array of error codes for each reason. Then the client developer and designers can determine how to interpret those codes and notify the user what to do.
+Sometimes a single API has multiple reasons why it failed, the server should return an array of error codes for each reason. Then the client developer and designers can determine how to interpret those codes and notify the user what to do.
 
 ## Persistence
 
-All apps need some form of persistence. Unless you plan on forcing the user to login every time, you need to store their state somewhere. Trust us that you will need SOME form of persistence, but do you need a full database? 
+All apps need some form of persistence. Unless you plan on forcing the user to login every time the open your app, you need to store their state somewhere. Trust us that you will need SOME form of persistence, but do you need a full database? 
 
 You'd be surprised to find out that you often don't need a database for your client app. Often a combination of the following is enough:
-- Local key-value storage. Each mobile platform offers developers a simple (nonsecure) method of storing user's settings.
-- Local memory to hold the POJOs you need at the moment for your views.
+- Local key-value storage for things like authorization information and user settings. Each mobile platform offers developers a simple (nonsecure) method of storing long-term information in a key-value format.
+- Local memory to hold the POJOs you need for only the current views
 - Some caching mechanism so that your network calls first check if the data is already loaded onto memory.
 
 And then if you want to get sophisticated, you can serialize the cache and store it as a file when the user backgrounds the app, and restore it when the user comes back.
 
 Here are the cons to using the local SQL database that come with mobile platforms:
-- Boilerplate code when adding more models
+- Boilerplate code when adding models
 - Managing versions and migrations as the schema changes. Unless you're using some external NoSQL store.
-- Managing the asynchronous executions during writes and reads to a database.
+- Managing completion handlers for the asynchronous reads and writes to a database.
 
 ### So why is Khatm using Room?
 
-We opted to use the SQL database that comes standard on mobile devices because Khatm is a learning platform. And it's ok for us to take that additional cost in maintaining SQL versions and migrations and the boilerplate code if it will help people learn a bit about using relational databases.
+We opted to use the SQL database that comes standard on mobile devices because Khatm is a learning platform. It's ok for us to take that additional cost in maintaining SQL versions, migrations, and boilerplate code if it will help people learn a bit about using relational databases.
 
-It's also part of our ethos of staying scrappy. It's a little extra work to understand how to use [Room](https://developer.android.com/topic/libraries/architecture/room), but it's a standard library with standard patterns and provides all the caching mechanisms we'll need without us having to build it.
+It's also part of our ethos of staying scrappy. It's a little extra work to understand how to use [Room](https://developer.android.com/topic/libraries/architecture/room), but it's a standard library with standard patterns and provides all the caching mechanisms we'll need without us having to build it from scratch.
 
 As for managing asynchronous calls, again coroutines and async/awaits will save the day. Not only will network calls have dependencies between one another but so will database reads and writes, and dependencies between each other. But with async/awaits, you can write code in the linear way you want it to behave, while knowing that all the asynchronous execution is hidden behind an abstraction.
-
-The Async/await functional design pattern helps maintain that "valley" effect, where code that would normally grow exponentially in complexity retains a steady linear growth instead.
 
 ## View Models
 
