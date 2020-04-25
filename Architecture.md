@@ -72,6 +72,28 @@ Ideally, the best way to handle this would be to have a set of error codes that 
 
 ## Persistence
 
+All apps need some form of persistence. Unless you plan on forcing the user to login every time, you need to store their state somewhere. Trust us that you will need SOME form of persistence, but do you need a full database? 
+
+You'd be surprised to find out that you often don't need a database for your client app. Often a combination of the following is enough:
+- Local key-value storage. Each mobile platform offers developers a simple (nonsecure) method of storing user's settings.
+- Local memory to hold the POJOs you need at the moment for your views.
+- Some caching mechanism so that your network calls first check if the data is already loaded onto memory.
+
+And then if you want to get sophisticated, you can serialize the cache and store it as a file when the user backgrounds the app, and restore it when the user comes back.
+
+Here are the cons to using the local SQL database that come with mobile platforms:
+- Boilerplate code when adding more models
+- Managing versions and migrations as the schema changes. Unless you're using some external NoSQL store.
+- Managing the asynchronous executions during writes and reads to a database.
+
+### So why is Khatm using Room?
+
+We opted to use the SQL database that comes standard on mobile devices because Khatm is a learning platform. And it's ok for us to take that additional cost in maintaining SQL versions and migrations and the boilerplate code if it will help people learn a bit about using relational databases.
+
+It's also part of our ethos of staying scrappy. It's a little extra work to understand how to use Room, but it's a standard library with standard patterns and provides all the caching mechanisms we'll need without us having to build it.
+
+As for managing asynchronous calls, again coroutines and async/awaits will save the day. Not only will network calls have dependencies between one another but so will database reads and writes, and dependencies between each other. The Async/await functional design pattern helps maintain that "valley" effect, where code that would normally grow exponentially in complexity retains a steady linear growth instead.
+
 ## View Models
 
 
