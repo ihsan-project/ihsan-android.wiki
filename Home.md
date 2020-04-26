@@ -1,7 +1,7 @@
 # Khatm Android Developer Documentation
 Welcome to the Khatm Android project. An open-source project to support the Khatm platform that brings the experience of completing the Quran to Muslims all over the world.
 
-Khatm aims to be a learning platform for Technical Entrepreneurs who wish to gain the necessary skills to bring their team's vision to life. We use open-source technology that has been vetted in production, such as the Hapi.js system of libraries, built and maintained by the developers at Walmart to deal with Black Friday online traffic and compete against Amazon.
+Khatm aims to be a learning platform for Technical Entrepreneurs who wish to gain the necessary skills to bring their team's vision to life.
 
 ## How to learn, and build your own
 
@@ -17,12 +17,11 @@ Don't take these documents lightly, invest some time in reading, even if you may
 
 ### Bootstrap your project
 
-We have provided the following releases that you can use to jumpstart your development at each scale of development.
+We have provided the following releases that you can use to jumpstart your venture at each scale of development.
 
-1. [Pareto Beta 0.1]() - Starting point if you want 80% of what you need for a production-ready application.
-    - Everything in the `Khatm API` section of the `Architecture` docs (that are attached to release) 
+1. [Pareto Beta 0.1](https://github.com/khatm-org/khatm-android/releases/tag/0.1) - Starting point if you want 80% of what you need for a production-ready application.
 
-**Note:** Attached in each release is a `khatm-android.wiki.zip` with the complementing version of this wiki.
+**Note:** Attached in each release is a Git SHA to the complementing version of this wiki. You can clone this wiki and navigate to that commit to view this wiki at the time of this release.
 
 Use these releases as starting points or references. Android Studio makes it easy to refactor file names to reconfigure the project to be specific to yours.
 
