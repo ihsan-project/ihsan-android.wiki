@@ -17,7 +17,7 @@ Don't take these documents lightly, invest some time in reading, even if you may
 
 ### Bootstrap your project
 
-We have provided the following releases that you can use to jumpstart your venture at each scale of development.
+We have provided the following releases that you can use to jumpstart your venture at each scale of development. The full list can be found in our [Release Log](https://khatm.org/engineering/release-log/).
 
 1. [Pareto Beta 0.1](https://github.com/khatm-org/khatm-android/releases/tag/0.1) - Starting point if you want 80% of what you need for a production-ready application.
 
