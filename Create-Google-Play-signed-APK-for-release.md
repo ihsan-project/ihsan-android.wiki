@@ -1,4 +1,4 @@
-We suggest that you use Google Play's Google App Signing.
+We suggest that you use [Google Play's Google App Signing](https://developer.android.com/studio/publish/app-signing).
 
 These instructions assume that's how you will be signing your APK.
 
