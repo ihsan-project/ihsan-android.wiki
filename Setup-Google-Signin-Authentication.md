@@ -18,16 +18,17 @@ If you are opting in to using Googles App Signing (which we recommend), you need
         - Please make sure to get the App Signing Certificate SHA-1 fingerprint. Details are in the last step
         - You can skip this step, the place where you get the App Signing Certificate SHA-1 is also where you can find the Upload Certificate SHA-1
 1. To generate **Debug Fingerprint**
-    1. You can use the command line, or you can use the Gradle task android:signingReport in Android Studio: https://stackoverflow.com/a/36257777
+    1. You can use the [command line](https://developers.google.com/android/guides/client-auth), or you can use the [Gradle task](https://stackoverflow.com/a/36257777) android:signingReport in Android Studio.
 1. Go to Firebase Console: https://console.firebase.google.com/
     1. Go to your project, or create a new project
         - If creating a new project, suggest creating two, one for development and one for production
     1. Go to settings
     1. Scroll down and add an Android App
         1. Fill in all the information from your android project and the “Debug signing certificate SHA-1" from the production keystore file generated
-        1. Download the google-services.json. You can recover this file if you need anytime from Firebase Console Settings
+        1. Download the `google-services.json`. You can recover this file if you need anytime from Firebase Console Settings
 1. If using Google App Signing, you also need to add the App Signing Certificate SHA-1 fingerprint to the Firebase app.
-    1. Login to Play Console https://play.google.com/
+    1. Login to [Play Console](https://play.google.com/)
     1. Navigate to Release management -> App signing
     1. You’ll find the SHA-1 there
     1. Navigate back to Firebase settings and you can add this fingerprint to the already existing Android app created.
+
