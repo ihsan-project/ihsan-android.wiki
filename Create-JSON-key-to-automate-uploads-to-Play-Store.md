@@ -1,7 +1,16 @@
-The basic setup for creating production facing builds will have you relying on Android Studio to produce a Signed APK, then login to Google Play Console, and then manually drag and drop the APK into the appropriate place.
+The basic setup for creating production facing builds will have you relying on Android Studio to produce a Signed APK, then login to [Google Play Console](https://console.cloud.google.com/), and then manually drag and drop the APK into the appropriate place.
 
 There's a lot going on there, which would be nice to reduce to a command line that automates all that for you. This also sets you up to use cloud servers to produce builds automatically for you, this is known as Continous Deployment (CD).
 
-One of the most popular tools to automate mobile builds is Fastlane. Fastlane is a ruby application that provides lots of useful libraries that takes away all the boilerplate code for building and uploading Android builds.
+One of the most popular tools to automate mobile builds is [Fastlane](https://fastlane.tools/). Fastlane is a ruby application that provides lots of useful libraries that takes away all the boilerplate code for building and uploading Android builds.
 
-Regardless of what tool you use to automate uploads, you will need a secret key (playstore_key.json file) from the Google Play Store to upload an APK through the command line. The Fastlane Supply library documentation has steps on how to get this secret key.
+Regardless of what tool you use to automate uploads, you will need a secret key (playstore_key.json file) from the Google Play Store to upload an APK through the command line. The [Fastlane Supply library documentation](https://docs.fastlane.tools/actions/supply) has steps on how to get this secret key.
+
+1. Login to [Google Cloud Console](https://console.cloud.google.com/iam-admin/serviceaccounts). Here you will see the apps you created in Firebase if you've followed the steps in [Setup Google Signin Authentication](https://khatm.org/faq-items/setup-google-signin-authentication/), along with a `Google Play Android Developer` app
+1. Click into Google Play Android Developer app
+1. Create a new Service Account
+1. When at the role screen, [add an owner role](https://stackoverflow.com/a/54717925)
+1. Create a key, choose JSON type
+1. The JSON key file created is the `playstore_key.json`
+
+To see how the Khatm Software System uses the playstore_key.json file, refer to [Khatm Android Fastlane Fastfile](https://github.com/khatm-org/khatm-android/blob/master/fastlane/Fastfile).
