@@ -1,9 +1,12 @@
 # Functional Programming
-At the beginning of this great talk, [Functional architecture - The pits of success](https://www.youtube.com/watch?v=US8QG9I1XW0), Mark Seemann describes a very common problem in software development, that maintaining clean architecture is like keeping a rolling rock at the peak of a steep hill; only constant vigilance will maintain stability. He, as developer lead, is not able to go on an extended vacation and come back to find that all the Object-Oriented Programming principles have been maintained.
+At the beginning of this his talk [Functional architecture - The pits of success](https://www.youtube.com/watch?v=US8QG9I1XW0), Mark Seemann describes a common problem in software development, maintaining clean architecture is like balancing a rock on the peak of a steep hill; only constant vigilance will maintain stability. He, as developer lead, is not able to go on an extended vacation and come back to find that all the Object-Oriented Programming principles have been maintained. He believes that functional programming solves the problem, and creates a "valley" effect, where the rock will roll and remain at the bottom, a positive feedback loop rather than a negative one.
 
-Mark believes that functional programming solves the problem, and creates a "valley" effect, where the rock will roll and remain at the bottom, a positive feedback loop rather than a negative one. How functional programming does this, and just what it is, I invite you to watch [his video](https://www.youtube.com/watch?v=US8QG9I1XW0). He does an exceptional job explaining functional programming.
+A veteran of the field of computer science and engineering, and one of the authors of the [Agile Manifesto](https://en.wikipedia.org/wiki/Agile_software_development#The_Agile_Manifesto), Robert C. Martin (or "Uncle Bob") codified a few different approaches to functional programming into a few key principles he calls [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html).
 
-We here at Khatm agree with Mark's problem, and we would like to implement as many of the functional paradigms into our applications as possible.
+We have taken these principles and have applied Clean Architecture into our Khatm's Android Framework.
+
+# Khatm Android Framework
+
 
 ## Kotlin
 [Andrey Breslav, Kotlin Architect](https://www.youtube.com/watch?v=6P20npkvcb8) implemented a lot of the common modern functional methods such as lambdas. We think Kotlin really shines with their [nice utility functions.](https://kotlinlang.org/docs/tutorials/kotlin-for-py/functional-programming.html#nice-utility-functions)
@@ -39,7 +42,6 @@ fun googleLoginClicked() {
 ```
 Where the code will "wait" at `result =...` until all that asynchronous stuff is done. But, the key is that the "wait" is not blocking the main thread. Blocking the main thread, the drawing thread, is what causes apps to behave slow, glitchy, and crash.
 
-# Khatm Android
 ## The Base Activity
 At Khatm, we try to use `composition over inheritance` whenever we can. In fact, one of the [common Android Design Patterns](https://www.raywenderlich.com/470-common-design-patterns-for-android-with-kotlin) include a `Builder`, which is essentially "composing" the kind of object you want with chaining `.add().set()`s. Interface classes are also a way to compose an object, especially since Kotlin allows multiple interfaces.
 
