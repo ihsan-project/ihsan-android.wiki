@@ -6,6 +6,7 @@ A veteran of the field of computer science and engineering, and one of the autho
 We have taken these principles and have applied Clean Architecture into our Khatm's Android Framework.
 
 # Khatm Android Framework
+![](https://res.cloudinary.com/khatm/image/upload/v1608097478/Android_Architecture_zttnq8.jpg)
 In our system, the translation between Uncle Bob's concentric circles in his [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) is as follows:
 - Outer blue ring = The Android SDK and libraries. This is all given to us by Android and other libraries like Retrofit.
 - Green ring (Controllers, Presenters, Gateways) = Activities, Extensions, and 3rd party libraries.
