@@ -6,7 +6,15 @@ A veteran of the field of computer science and engineering, and one of the autho
 We have taken these principles and have applied Clean Architecture into our Khatm's Android Framework.
 
 # Khatm Android Framework
+In our system, the translation between Uncle Bob's concentric circles in his [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) is as follows:
+- Outer blue ring = The Android SDK and libraries. This is all given to us by Android and other libraries like Retrofit.
+- Green ring (Controllers, Presenters, Gateways) = Activities, Extensions, and 3rd party libraries.
+- Red ring (Use Cases) = Application. This includes ViewModels which contain the methods that definitely result in some form of side-effect.
+- Yellow center (Entities) = Domain. This includes the Interactors, which does the actual work necessary like DB writes and reads and API calls.
 
+To maintain the dependency rule of the architecture, the Khatm Android framework relies on delegates and promises for asynchronous callbacks from the layers below. Examples of the "Dependency Inversion Principle" are the Proxy class pairs: the abstract `Proxy` classes defined in the application layer, and the `ProxyInstance` class defined in the top layer. Another example of dependency inversion are the Repository class pairs: the abstract `Repository` classes defined in the domain layer, and the `RepositoryInstance` classes in the top layer.
+
+These few additional abstractions and boilerplate brings forth the advantage shown in the Interactor tests. By using a few DDD and functional principles and pushing the business logic down into the Interactors, we can test everything in the Domain layer without any dependency/binding to the application or framework-specific modules. This means we don't have to set up a local test database and create proxies for Room, or figure out how to mock API responses for Retrofit just to be able to test that syncing data from the API does end up updating the database. Because of dependency inversion, we can create instances of the Repository classes within the test function, inject those instances into the Interactor and black-box unit test Interactor's methods to see if the results were as expected or the local instances of the Repository class changed in an expected way.
 
 ## Kotlin
 [Andrey Breslav, Kotlin Architect](https://www.youtube.com/watch?v=6P20npkvcb8) implemented a lot of the common modern functional methods such as lambdas. We think Kotlin really shines with their [nice utility functions.](https://kotlinlang.org/docs/tutorials/kotlin-for-py/functional-programming.html#nice-utility-functions)
