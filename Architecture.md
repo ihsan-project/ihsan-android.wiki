@@ -3,9 +3,9 @@ At the beginning of this his talk [Functional architecture - The pits of success
 
 A veteran of the field of computer science and engineering, and one of the authors of the [Agile Manifesto](https://en.wikipedia.org/wiki/Agile_software_development#The_Agile_Manifesto), Robert C. Martin (or "Uncle Bob") codified a few different approaches to functional programming into a few key principles he calls [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html).
 
-We have taken these principles and have applied Clean Architecture into our Khatm's Android Framework.
+We have taken these principles and have applied Clean Architecture into our Ihsan's Android Framework.
 
-# Khatm Android Framework
+# Ihsan Android Framework
 ![](https://res.cloudinary.com/khatm/image/upload/v1608097478/Android_Architecture_zttnq8.jpg)
 The translation between Uncle Bob's concentric circles in his [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) to our cirlces is as follows:
 - Outer blue ring = The Android SDK and libraries. This is all given to us by Android and other libraries like Retrofit.
@@ -13,7 +13,7 @@ The translation between Uncle Bob's concentric circles in his [Clean Architectur
 - Red ring (Use Cases) = Application. This includes ViewModels which contain the methods that definitely result in some form of side-effect.
 - Yellow center (Entities) = Domain. This includes the Interactors, which does the actual work necessary like DB writes and reads and API calls.
 
-To maintain the dependency rule of the architecture, the Khatm Android framework relies on delegates and promises for asynchronous callbacks from the layers below. Examples of the "Dependency Inversion Principle" are the Proxy class pairs: the abstract `Proxy` classes defined in the application layer, and the `ProxyInstance` class defined in the top layer. Another example of dependency inversion are the Repository class pairs: the abstract `Repository` classes defined in the domain layer, and the `RepositoryInstance` classes in the top layer.
+To maintain the dependency rule of the architecture, the Ihsan Android framework relies on delegates and promises for asynchronous callbacks from the layers below. Examples of the "Dependency Inversion Principle" are the Proxy class pairs: the abstract `Proxy` classes defined in the application layer, and the `ProxyInstance` class defined in the top layer. Another example of dependency inversion are the Repository class pairs: the abstract `Repository` classes defined in the domain layer, and the `RepositoryInstance` classes in the top layer.
 
 These few additional abstractions and boilerplate brings forth the advantage shown in the Interactor tests. By using a few DDD and functional principles and pushing the business logic down into the Interactors, we can test everything in the Domain layer without any dependency/binding to the application or framework-specific modules. This means we don't have to set up a local test database and create proxies for Room or figure out how to mock API responses for Retrofit just to be able to test that syncing data from the API does end up updating the database. 
 
@@ -54,7 +54,7 @@ fun googleLoginClicked() {
 Where the code will "wait" at `result =...` until all that asynchronous stuff is done. But, the key is that the "wait" is not blocking the main thread. Blocking the main thread, the drawing thread, is what causes apps to behave slow, glitchy, and crash.
 
 ## The Base Activity
-At Khatm, we try to use `composition over inheritance` whenever we can. In fact, one of the [common Android Design Patterns](https://www.raywenderlich.com/470-common-design-patterns-for-android-with-kotlin) include a `Builder`, which is essentially "composing" the kind of object you want with chaining `.add().set()`s. Interface classes are also a way to compose an object, especially since Kotlin allows multiple interfaces.
+At Ihsan, we try to use `composition over inheritance` whenever we can. In fact, one of the [common Android Design Patterns](https://www.raywenderlich.com/470-common-design-patterns-for-android-with-kotlin) include a `Builder`, which is essentially "composing" the kind of object you want with chaining `.add().set()`s. Interface classes are also a way to compose an object, especially since Kotlin allows multiple interfaces.
 
 But inheritance has its place too. For example, in the `BaseActivity.kt` you'll see the need to keep state during the actions of `launchIntentAsync`. This is possible by having a concrete instance that inherits from this base activity class.
 
@@ -98,9 +98,9 @@ Here are the cons to using the local SQL database that come with mobile platform
 - Managing versions and migrations as the schema changes. Unless you're using some external NoSQL store.
 - Managing completion handlers for the asynchronous reads and writes to a database.
 
-### So why is Khatm using Room?
+### So why is Ihsan using Room?
 
-We opted to use the SQL database that comes standard on mobile devices because Khatm is a learning platform. It's ok for us to take that additional cost in maintaining SQL versions, migrations, and boilerplate code if it will help people learn a bit about using relational databases.
+We opted to use the SQL database that comes standard on mobile devices because Ihsan is a learning platform. It's ok for us to take that additional cost in maintaining SQL versions, migrations, and boilerplate code if it will help people learn a bit about using relational databases.
 
 It's also part of our ethos of staying scrappy. It's a little extra work to understand how to use [Room](https://developer.android.com/topic/libraries/architecture/room), but it's a standard library with standard patterns and provides all the caching mechanisms we'll need without us having to build it from scratch.
 
