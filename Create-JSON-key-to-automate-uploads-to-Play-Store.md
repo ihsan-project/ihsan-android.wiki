@@ -13,4 +13,4 @@ Regardless of what tool you use to automate uploads, you will need a secret key 
 1. Create a key, choose JSON type
 1. The JSON key file created is the `playstore_key.json`
 
-To see how the Khatm Software System uses the playstore_key.json file, refer to [Khatm Android Fastlane Fastfile](https://github.com/khatm-org/khatm-android/blob/master/fastlane/Fastfile).
+To see how the Ihsan Software System uses the playstore_key.json file, refer to [Ihsan Android Fastlane Fastfile](https://github.com/ihsan-project/ihsan-android/blob/master/fastlane/Fastfile).
