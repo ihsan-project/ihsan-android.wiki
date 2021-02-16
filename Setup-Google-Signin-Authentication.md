@@ -23,6 +23,7 @@ If you are opting in to using Googles App Signing (which we recommend), you need
     1. Go to your project, or create a new project
         - If creating a new project, suggest creating two, one for development and one for production
     1. Go to settings
+    1. Make sure that there is a value for the support email. Or you will get 12500 error during SSO
     1. Scroll down and add an Android App
         1. Fill in all the information from your android project and the **Debug signing certificate SHA-1** from the production keystore file generated
         1. Download the `google-services.json`. You can recover this file if you need anytime from Firebase Console Settings
