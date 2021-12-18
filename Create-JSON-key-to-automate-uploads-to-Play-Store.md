@@ -12,6 +12,7 @@ Regardless of what tool you use to automate uploads, you will need a secret key 
 1. Create a new Service Account
   1. Fill in a name which will automatically fill in the `Service Account Id`, something prefixing the @firebaseapp.iam.gserviceaccount.com
 1. When at the role screen, [add an owner role](https://stackoverflow.com/a/54717925)
+  1. The use of `Service Account User` was enough
 1. Create a key, choose JSON type
 1. The JSON key file created is the `playstore_key.json`
 
