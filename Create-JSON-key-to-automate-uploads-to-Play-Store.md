@@ -7,7 +7,7 @@ One of the most popular tools to automate mobile builds is [Fastlane](https://fa
 Regardless of what tool you use to automate uploads, you will need a secret key (playstore_key.json file) from the Google Play Store to upload an APK through the command line. The [Fastlane Supply library documentation](https://docs.fastlane.tools/actions/supply) has steps on how to get this secret key.
 
 1. Login to [Google Cloud Console](https://console.cloud.google.com/iam-admin/serviceaccounts). Here you will see the apps you created in Firebase if you've followed the steps in [Setup Google Signin Authentication](https://khatm.org/faq-items/setup-google-signin-authentication/), along with a `Google Play Android Developer` app
-1. Sign onto `Google Play Android Developer` app
+1. Click into `Google Play Android Developer` app
 1. Create a new Service Account
 1. When at the role screen, [add an owner role](https://stackoverflow.com/a/54717925)
 1. Create a key, choose JSON type
