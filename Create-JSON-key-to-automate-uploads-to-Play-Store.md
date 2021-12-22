@@ -18,5 +18,6 @@ Regardless of what tool you use to automate uploads, you will need a secret key 
     1. Click `Add Key`, then `Create New Key`
     1. Then choose `json` type
 1. This JSON key file created is the `playstore_key.json`
+1. Follow the steps for Fastlane: https://docs.fastlane.tools/actions/supply/#setup
 
 To see how the Ihsan Software System uses the playstore_key.json file, refer to [Ihsan Android Fastlane Fastfile](https://github.com/ihsan-project/ihsan-android/blob/master/fastlane/Fastfile).
