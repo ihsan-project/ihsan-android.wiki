@@ -22,5 +22,7 @@ Regardless of what tool you use to automate uploads, you will need a secret key 
 1. Navigate to Setup -> API Access
 1. Under Service Accounts, link account, choose the firebase account
 1. Click **grant access** for the firebase service account
+1. Choose the app in the **app permissions** section, grant admin rights
+1. Grand admin rights in the **account permissions** section
 
 To see how the Ihsan Software System uses the playstore_key.json file, refer to [Ihsan Android Fastlane Fastfile](https://github.com/ihsan-project/ihsan-android/blob/master/fastlane/Fastfile).
