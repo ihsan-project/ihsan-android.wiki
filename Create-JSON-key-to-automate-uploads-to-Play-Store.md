@@ -24,5 +24,6 @@ Regardless of what tool you use to automate uploads, you will need a secret key 
 1. Click **grant access** for the firebase service account
 1. Choose the app in the **app permissions** section, grant admin rights
 1. Grand admin rights in the **account permissions** section
+1. You will need to manually create an Closed alpha track and upload the build aab and roll it out before you can automate it through fastlane for subsequent uploads.
 
 To see how the Ihsan Software System uses the playstore_key.json file, refer to [Ihsan Android Fastlane Fastfile](https://github.com/ihsan-project/ihsan-android/blob/master/fastlane/Fastfile).
